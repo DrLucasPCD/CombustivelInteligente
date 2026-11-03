@@ -5,7 +5,7 @@ const root = resolve(process.argv.includes('--dist') ? 'dist' : '.');
 const port = Number(process.env.PORT || 4173);
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ttf': 'font/ttf',
-  '.webmanifest': 'application/manifest+json', '.json': 'application/json' };
+  '.webmanifest': 'application/manifest+json', '.json': 'application/json', '.webp': 'image/webp', '.glb': 'model/gltf-binary' };
 createServer(async (request, response) => {
   try {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);

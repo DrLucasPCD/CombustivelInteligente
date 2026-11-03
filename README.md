@@ -2,6 +2,14 @@
 
 App web responsivo e instalável (PWA) para estimar gastos de combustível pelo veículo e pelo trajeto, com histórico de revisões por carro. Português do Brasil, valores em reais e quilômetros. Não precisa de conta, chave de API ou backend.
 
+## Polo em 3D
+
+Abra **Polo 3D** no menu e toque em **Abrir modelo 3D**. O visualizador exibe um **Volkswagen Polo GTI 2023** detalhado, com rotação por mouse/toque, zoom por pinça ou botões, quatro ângulos de câmera, rotação automática opcional, visualização ampliada e cinco pinturas simuladas. O modelo é uma referência visual fixa; não troca o carro selecionado na calculadora nem o histórico de revisões.
+
+O GLB de 13,7 MB e a biblioteca `@google/model-viewer` 4.4.0 são locais ao projeto. Não há iframe ou CDN de execução. A biblioteca e o modelo só carregam após o clique, preservando o acesso leve à calculadora. O service worker guarda os arquivos 3D sob demanda em um cache separado; após o primeiro carregamento completo, podem ser usados offline, quando o navegador permitir o armazenamento. Sem WebGL, sem conexão no primeiro carregamento ou em caso de erro, aparece uma mensagem com opção de tentar novamente e as outras funções continuam disponíveis. A rotação começa parada e respeita a preferência por redução de movimento.
+
+O modelo **“2023 Volkswagen Polo GTI” é de OUTPISTON**, distribuído sob **CC BY-NC-SA 4.0** conforme os metadados do GLB. Ele é usado nesta aplicação gratuita para visualização não comercial, com crédito visível. O arquivo original foi preservado. Veja a origem, o hash, as condições e o crédito da imagem de prévia em [assets/models/README.md](assets/models/README.md). A restrição de uso não comercial pertence ao asset; não use esse asset em uma versão comercial sem licença apropriada. A biblioteca independente usa Apache-2.0, incluída em `assets/vendor/model-viewer-LICENSE.txt`.
+
 ## Usar
 
 1. Selecione marca, modelo e versão, ou informe manualmente o consumo do seu carro.

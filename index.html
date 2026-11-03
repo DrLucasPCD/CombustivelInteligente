@@ -20,6 +20,7 @@
       <span>combustível<span class="brand-light">inteligente</span></span>
     </a>
     <nav aria-label="Navegação principal">
+      <a href="#polo-3d" class="polo-nav">Polo 3D</a>
       <a href="#revisoes" class="maintenance-nav">Revisões</a>
       <a href="#como-funciona">Como funciona</a>
       <button id="install" class="button-outline" type="button"><span aria-hidden="true">↗</span> Instalar app</button>
@@ -46,6 +47,33 @@
         </svg>
         <div class="art-tag"><span class="status-dot"></span> Planeje. Abasteça. Vá.</div>
       </div>
+    </section>
+
+    <section class="polo-section" id="polo-3d" aria-labelledby="polo-title">
+      <div class="polo-heading"><div><span class="overline">UM NOVO ÂNGULO PARA SEU CARRO</span><h2 id="polo-title">Seu Polo. Em cada detalhe.</h2><p>Volkswagen Polo GTI 2023 · veja o carro por todos os ângulos.</p></div><span class="polo-badge"><span class="status-dot"></span> MODELO INTERATIVO 360°</span></div>
+      <div class="polo-workspace">
+        <div class="polo-stage" id="polo-stage">
+          <div class="polo-stage-grid" aria-hidden="true"></div>
+          <div class="polo-stage-heading"><span>VOLKSWAGEN <strong>POLO GTI</strong></span><span>3D / 360°</span></div>
+          <div id="polo-poster" class="polo-poster">
+            <img id="polo-preview" src="./assets/models/polo-preview.webp" alt="Polo GTI branco visto de frente e de lado" width="960" height="640" loading="lazy" hidden>
+            <div class="polo-load-content"><span class="polo-load-label">POR TODOS OS ÂNGULOS</span><h3>Conheça o Polo em 3D.</h3><p>Gire, aproxime e veja os detalhes do carro.</p><button id="load-polo" class="polo-load-button" type="button">Abrir modelo 3D <span aria-hidden="true">↗</span></button><small>Carregamento sob demanda · 13,7 MB</small></div>
+          </div>
+          <div id="polo-model-mount" class="polo-model-mount" hidden></div>
+          <div id="polo-loading" class="polo-loading" hidden><span id="polo-loading-text">Preparando o visualizador…</span><progress id="polo-progress" max="100" value="0" aria-label="Carregamento do modelo 3D"></progress></div>
+          <div class="polo-stage-bottom"><span id="polo-gesture">Arraste para girar · use a pinça ou os botões para aproximar</span><div class="polo-camera-tools"><button id="polo-zoom-in" type="button" disabled aria-label="Aproximar o Polo">＋</button><button id="polo-zoom-out" type="button" disabled aria-label="Afastar o Polo">−</button><button id="polo-reset" type="button" disabled aria-label="Restaurar visão do Polo">↺</button><button id="polo-fullscreen" type="button" disabled aria-label="Ampliar visualizador do Polo" aria-pressed="false">⛶</button></div></div>
+        </div>
+        <div class="polo-controls">
+          <div class="polo-side-title"><span class="overline">SUA GARAGEM DIGITAL</span><h3>Escolha o seu ponto de vista.</h3><p>Arraste para girar. Escolha um ângulo e aproxime para explorar os detalhes.</p></div>
+          <div><span class="field-label" id="polo-angle-label">Ângulo da câmera</span><div class="polo-angle-options" role="group" aria-labelledby="polo-angle-label"><button type="button" data-polo-view="three-quarter" aria-pressed="true" disabled>↗ Perspectiva</button><button type="button" data-polo-view="front" aria-pressed="false" disabled>↑ Frente</button><button type="button" data-polo-view="side" aria-pressed="false" disabled>↔ Lateral</button><button type="button" data-polo-view="rear" aria-pressed="false" disabled>↓ Traseira</button></div></div>
+          <div><span class="field-label" id="polo-paint-label">Cor da carroceria <span id="polo-color-name">Branco</span></span><div class="polo-swatches" role="group" aria-labelledby="polo-paint-label"><button type="button" data-polo-color="white" style="--paint:#e8ebed" aria-label="Polo branco" aria-pressed="true" disabled></button><button type="button" data-polo-color="silver" style="--paint:#959fa9" aria-label="Polo prata" aria-pressed="false" disabled></button><button type="button" data-polo-color="black" style="--paint:#252b30" aria-label="Polo preto" aria-pressed="false" disabled></button><button type="button" data-polo-color="red" style="--paint:#ba212c" aria-label="Polo vermelho" aria-pressed="false" disabled></button><button type="button" data-polo-color="blue" style="--paint:#215ea5" aria-label="Polo azul" aria-pressed="false" disabled></button></div></div>
+          <button type="button" id="polo-auto-rotate" class="polo-rotate-button" aria-pressed="false" disabled><span aria-hidden="true">↻</span> Girar automaticamente</button>
+          <div id="polo-status" class="polo-status" role="status">Abra o modelo para começar. Os cálculos e seus registros continuam disponíveis abaixo.</div>
+          <a class="polo-maintenance-link" href="#revisoes">Cuidar das revisões do meu carro <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <p class="polo-caption">Visualização do Polo GTI 2023; detalhes podem variar em relação ao seu carro e à versão escolhida na calculadora. Pinturas são simulações visuais.</p>
+      <details class="polo-credits"><summary>Créditos do modelo 3D</summary><p>“2023 Volkswagen Polo GTI” por <a href="https://sketchfab.com/outpiston" target="_blank" rel="noopener noreferrer">OUTPISTON</a> · <a href="https://sketchfab.com/3d-models/2023-volkswagen-polo-gti-15a9749ad8a74a1c96581b9f814c3eb6" target="_blank" rel="noopener noreferrer">Fonte original</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>. Arquivo preservado; cores e câmera ajustadas apenas na visualização. Disponibilizado aqui para uso não comercial.</p></details>
     </section>
 
     <div class="workspace" id="calculadora">
