@@ -33,6 +33,7 @@
         <span class="eyebrow"><span class="status-dot"></span> MENOS SURPRESAS. MAIS CAMINHOS.</span>
         <h1 id="hero-title">Antes de pegar a estrada,<br>saiba <span>quanto vai gastar.</span></h1>
         <p>Seu carro, seu trajeto, seu orçamento. Calcule o combustível<br class="desktop-break"> da próxima viagem em poucos segundos.</p>
+        <div class="fuel-shortcuts"><a class="button-outline" href="#calculadora">Calcular custo por km</a><a class="button-outline" href="#abastecimentos">Registrar abastecimento</a></div>
         <div class="hero-proof"><span>✓ Consumo por modelo</span><span>✓ Gratuito e sem cadastro</span><span>✓ Funciona offline</span></div>
       </div>
       <div class="journey-art" aria-hidden="true">
@@ -149,6 +150,7 @@
             <dl class="result-stats"><div><dt>Combustível necessário</dt><dd id="liters">—</dd></div><div><dt>Preço do combustível</dt><dd id="fuel-price-value">—</dd></div><div><dt>Custo por quilômetro</dt><dd id="cost-per-km">—</dd></div><div><dt>Consumo no trajeto</dt><dd id="effective-consumption">—</dd></div><div><dt>Custo por pessoa</dt><dd id="per-person">—</dd></div></dl>
             <div class="monthly"><div><span>Gasto total de combustível por mês</span><strong id="monthly-cost">—</strong></div><small id="monthly-caption">Projeção mensal de combustível</small><dl class="routine-stats"><div><dt>Quilômetros por dia</dt><dd id="daily-km">—</dd></div><div><dt>Quilômetros por mês</dt><dd id="monthly-km">—</dd></div><div><dt>Consumo de combustível por mês</dt><dd id="monthly-liters">—</dd></div></dl></div>
           </div>
+          <p id="cost-explanation" class="fuel-formula" hidden></p>
           <div class="result-actions"><button id="copy-result" type="button">Copiar resultado <span aria-hidden="true">↗</span></button><span id="copy-status" role="status"></span></div>
         </section>
         <section class="comparison-card" id="comparison-card" aria-labelledby="comparison-title">
@@ -158,6 +160,25 @@
         <div class="estimate-note"><span aria-hidden="true">ⓘ</span><p>Uma estimativa para planejar melhor. Trânsito, ar-condicionado, carga e manutenção podem alterar o consumo. Pedágios e outros gastos não estão incluídos.</p></div>
       </aside>
     </div>
+
+    <section class="maintenance-section" id="abastecimentos" aria-labelledby="fuel-log-title">
+      <div class="maintenance-heading"><div><span class="overline">CONTROLE DE GASTOS</span><h2 id="fuel-log-title">Abastecimentos</h2><p>Anote a data e o valor pago no posto. O app soma os registros do dia e do mês.</p></div></div>
+      <form id="fuel-log-form" class="fuel-log-form" novalidate>
+        <div class="form-grid">
+          <label for="fuel-log-date">Data do abastecimento<input type="date" id="fuel-log-date" required></label>
+          <label for="fuel-log-amount">Valor pago <span class="label-unit">R$</span><input id="fuel-log-amount" inputmode="decimal" placeholder="Ex.: 75,90" autocomplete="off" required></label>
+        </div>
+        <p id="fuel-log-error" class="form-error" role="alert" hidden></p>
+        <div class="fuel-log-actions"><button class="button-primary" id="fuel-log-save" type="submit">Salvar abastecimento</button><button class="button-outline" id="fuel-log-cancel" type="button" hidden>Cancelar edição</button></div>
+      </form>
+      <p class="maintenance-privacy">Salvo só neste navegador. O valor pago no posto não muda a estimativa da viagem.</p>
+      <p id="fuel-log-status" class="maintenance-status" role="status" hidden></p>
+      <div class="fuel-log-summary">
+        <label for="fuel-log-month">Ver mês<select id="fuel-log-month"></select></label>
+        <dl aria-live="polite"><div><dt>Total do mês</dt><dd id="fuel-log-total">R$ 0,00</dd></div><div><dt>Total geral</dt><dd id="fuel-log-all">R$ 0,00</dd></div></dl>
+      </div>
+      <div id="fuel-log-days" class="maintenance-list" aria-label="Abastecimentos por dia"></div>
+    </section>
 
     <section class="maintenance-section" id="revisoes" aria-labelledby="maintenance-title">
       <div class="maintenance-heading"><div><span class="overline">CUIDE DE QUEM TE LEVA</span><h2 id="maintenance-title">Revisões do seu carro</h2><p>Guarde os serviços realizados e acompanhe a próxima revisão.</p></div><button id="add-car" type="button" class="button-outline">＋ Cadastrar carro</button></div>

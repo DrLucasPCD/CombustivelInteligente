@@ -20,6 +20,12 @@ O modelo **“2023 Volkswagen Polo GTI” é de OUTPISTON**, distribuído sob **
 
 Para veículos flex, compara gasolina e etanol com base no consumo específico da versão. A última seleção fica salva somente no navegador. Use “Restaurar exemplo” para voltar aos valores iniciais.
 
+### Abastecimentos realizados
+
+Use **Registrar abastecimento** para salvar a data e o valor pago no posto. O histórico agrupa abastecimentos por dia, permite editar ou excluir lançamentos e mostra o total do mês escolhido e o total geral. Os registros ficam neste navegador. Pagamentos reais e projeções do trajeto não são somados entre si.
+
+Na calculadora, o custo por quilômetro é o preço por litro dividido pelo consumo efetivo em km/l. O custo final só é arredondado para exibição: R$ 6,97 ÷ 10 km/l = R$ 0,697/km; em 110 km, R$ 76,67.
+
 ## Registrar revisões
 
 Abra **Revisões** no menu. Cadastre o carro com um nome e a quilometragem atual; a seleção da calculadora sugere o nome. Cada cadastro representa um carro físico, permitindo manter históricos separados mesmo para carros do mesmo modelo.

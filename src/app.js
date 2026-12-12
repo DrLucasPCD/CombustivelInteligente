@@ -2,9 +2,11 @@ import { vehicles, metadata } from './vehicles.js';
 import { calculateTrip, compareFuels, parseDecimal, fuelNames } from './calculator.js';
 import './maintenance.js';
 import './polo-viewer.js';
+import './fuel-log.js';
 
 const $ = id => document.getElementById(id);
 const money = value => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+const moneyPerKm = value => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 3, maximumFractionDigits: 6 }).format(value);
 const decimal = (value, places = 1) => new Intl.NumberFormat('pt-BR', { minimumFractionDigits: places, maximumFractionDigits: places }).format(value);
 const distanceLabel = value => new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(value);
 const STORAGE_KEY = 'combustivel-inteligente-v1';
@@ -123,6 +125,7 @@ function readTrip() {
 }
 function clearResult(message) {
   lastResult = null;
+  $('cost-explanation').hidden = true;
   for (const id of ['total-cost', 'liters', 'fuel-price-value', 'cost-per-km', 'effective-consumption', 'per-person', 'monthly-cost', 'daily-km', 'monthly-km', 'monthly-liters']) $(id).textContent = '—';
   $('daily-distance-note').textContent = 'Informe os quilômetros de ida e volta para calcular o total diário.';
   $('result-route').textContent = message;
@@ -167,7 +170,9 @@ function render({ save = true } = {}) {
     $('result-route').textContent = `${distanceLabel(result.totalDistance)} km · ${trip.input.roundTrip ? 'ida e volta' : 'somente ida'} · ${routeLabel} · ${fuelNames[fuel]}\n${vehicleLabel}`;
     $('liters').textContent = `${decimal(result.liters, 2)} litros`;
     $('fuel-price-value').textContent = `${money(trip.input.price)} / litro`;
-    $('cost-per-km').textContent = `${money(result.costPerKm)} / km`;
+    $('cost-per-km').textContent = `${moneyPerKm(result.costPerKm)} / km`;
+    $('cost-explanation').textContent = `Preço por litro ÷ consumo: ${money(trip.input.price)}/l ÷ ${distanceLabel(result.kmPerLiter)} km/l dá ${moneyPerKm(result.costPerKm)}/km. Neste trajeto: ${moneyPerKm(result.costPerKm)} por km × ${distanceLabel(result.totalDistance)} km = ${money(result.cost)}. O total usa o cálculo sem arredondar o custo por km.`;
+    $('cost-explanation').hidden = false;
     $('effective-consumption').textContent = `${decimal(result.kmPerLiter, 2)} km/l`;
     $('per-person').textContent = money(result.costPerPerson);
     $('monthly-cost').textContent = money(result.monthlyCost);
