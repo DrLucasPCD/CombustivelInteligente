@@ -94,3 +94,29 @@
 #fuel-log-form{margin-top:20px;max-width:620px}.fuel-log-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.fuel-log-actions .button-primary{width:auto;min-height:44px}.fuel-log-summary{display:grid;grid-template-columns:minmax(150px,1fr) 2fr;align-items:end;gap:16px;margin:22px 0 16px}.fuel-log-summary dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}.fuel-log-summary dl div{padding:10px 12px;background:var(--soft);border-radius:9px;min-width:0}.fuel-log-summary dt{font-size:12px;color:var(--ink)}.fuel-log-summary dd{font-weight:750;color:var(--ink);margin:4px 0 0;overflow-wrap:anywhere}
 .fuel-day ol{list-style:none;padding:0;margin:8px 0 0}.fuel-day li{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:6px 16px;border-top:1px solid var(--line);padding-top:4px;margin-top:4px}.fuel-day li button{min-height:44px;padding:0 6px}.fuel-entry-actions{display:flex;gap:6px}
 @media(max-width:520px){.fuel-log-summary{grid-template-columns:1fr}#fuel-log-form .form-grid{grid-template-columns:1fr}#fuel-log-date{width:100%;min-width:0}}
+
+/* Daily driving cost */
+.fuel-shortcuts .daily-shortcut{padding:10px 16px;border-radius:9px;background:var(--ink);color:#fff;font-weight:700}
+.daily-fuel{margin:0 0 28px;scroll-margin-top:22px}
+.daily-fuel .maintenance-heading{margin-bottom:20px}
+.daily-fuel .maintenance-heading p,.daily-fuel .field-note{font-size:13px;color:#526459}
+.daily-fuel-options{margin:0 0 18px}
+.daily-fuel-types,.daily-fuel-layout{display:grid;gap:12px}
+.daily-fuel-types{grid-template-columns:repeat(3,minmax(0,1fr))}
+.daily-fuel-types label{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid var(--line);border-radius:10px;min-height:56px;font-size:13px;cursor:pointer}
+.daily-fuel-types label:has(input:checked){border-color:#7d9a61;background:#eff5e7}
+.daily-fuel-types input[type=radio]{appearance:auto;display:inline-block;width:18px;height:18px;flex:none;padding:0;margin:0;accent-color:var(--ink)}
+.daily-fuel-types small{display:block;font-size:11px;color:#526459;margin-top:2px;font-weight:500}
+.daily-fuel-layout{grid-template-columns:1fr minmax(220px,.72fr);align-items:end;gap:18px}
+.daily-fuel-layout fieldset{margin:0}
+.daily-fuel-layout label{font-size:13px}
+.daily-fuel-layout input:not([type=radio]),.daily-fuel #daily-month{font-size:16px}
+.daily-fuel-result{min-width:0;background:var(--ink);color:#f3f7e8;padding:17px 20px;border-radius:12px;font-size:13px;line-height:1.5}
+.daily-fuel-result strong{display:block;color:var(--lime);font-size:32px;line-height:1.25;margin:4px 0 7px;overflow-wrap:anywhere}
+.daily-fuel-result p+p{margin-top:4px}
+.daily-fuel .form-error{margin:10px 0 0}
+.daily-fuel-history{border-top:1px solid var(--line);margin-top:23px;padding-top:20px}
+.daily-fuel-history .button-text{font-size:13px;color:var(--ink)}
+.daily-fuel-history .danger-text{color:#8e3c27}
+@media(max-width:700px){.daily-fuel{margin:0 0 23px}.daily-fuel-layout{grid-template-columns:1fr}}
+@media(max-width:500px){.daily-fuel-types{grid-template-columns:1fr;gap:6px}.daily-fuel-types label{min-height:44px;padding:8px 10px}.daily-fuel-types label span{display:flex;flex-wrap:wrap;column-gap:8px;align-items:center}.daily-fuel-types small{margin:0}.daily-fuel-layout .form-grid{gap:10px}.daily-fuel-layout .label-unit{float:none}}

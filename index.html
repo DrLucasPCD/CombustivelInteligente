@@ -33,7 +33,7 @@
         <span class="eyebrow"><span class="status-dot"></span> MENOS SURPRESAS. MAIS CAMINHOS.</span>
         <h1 id="hero-title">Antes de pegar a estrada,<br>saiba <span>quanto vai gastar.</span></h1>
         <p>Seu carro, seu trajeto, seu orçamento. Calcule o combustível<br class="desktop-break"> da próxima viagem em poucos segundos.</p>
-        <div class="fuel-shortcuts"><a class="button-outline" href="#calculadora">Calcular custo por km</a><a class="button-outline" href="#abastecimentos">Registrar abastecimento</a></div>
+        <div class="fuel-shortcuts"><a class="daily-shortcut" href="#gasto-diario">Calcular meu gasto do dia</a><a class="button-outline" href="#calculadora">Calcular custo por km</a><a class="button-outline" href="#abastecimentos">Registrar abastecimento</a></div>
         <div class="hero-proof"><span>✓ Consumo por modelo</span><span>✓ Gratuito e sem cadastro</span><span>✓ Funciona offline</span></div>
       </div>
       <div class="journey-art" aria-hidden="true">
@@ -47,6 +47,50 @@
           <g transform="translate(123 92) rotate(-38)"><rect x="0" y="0" width="42" height="23" rx="7" fill="#153e35"/><rect x="13" y="3" width="15" height="17" rx="4" fill="#d9f886"/><path d="M18 3v17" stroke="#153e35" stroke-width="2"/></g>
         </svg>
         <div class="art-tag"><span class="status-dot"></span> Planeje. Abasteça. Vá.</div>
+      </div>
+    </section>
+
+    <section class="maintenance-section daily-fuel" id="gasto-diario" aria-labelledby="daily-fuel-title">
+      <div class="maintenance-heading"><div><span class="overline">QUILOMETRAGEM REAL</span><h2 id="daily-fuel-title">Quanto gastei rodando hoje?</h2><p>Escolha o combustível, informe o preço por litro, quanto seu carro rende e os quilômetros rodados no dia.</p></div></div>
+      <form id="daily-fuel-form">
+        <fieldset class="daily-fuel-options">
+          <legend>1. Qual combustível você usou?</legend>
+          <div class="daily-fuel-types">
+            <label><input type="radio" name="daily-fuel-type" value="common" checked><span>Gasolina comum<small id="daily-price-common">Sem preço salvo</small></span></label>
+            <label><input type="radio" name="daily-fuel-type" value="additive"><span>Gasolina aditivada<small id="daily-price-additive">Sem preço salvo</small></span></label>
+            <label><input type="radio" name="daily-fuel-type" value="ethanol"><span>Álcool (etanol)<small id="daily-price-ethanol">Sem preço salvo</small></span></label>
+          </div>
+        </fieldset>
+        <div class="daily-fuel-layout">
+          <fieldset>
+            <legend>2. Preencha os dados do dia</legend>
+            <div class="form-grid">
+              <label for="daily-price">Preço por litro <span class="label-unit">R$/L</span><input id="daily-price" inputmode="decimal" maxlength="8" placeholder="Ex.: 6,97" required></label>
+              <label for="daily-efficiency">Consumo do carro <span class="label-unit">km/L</span><input id="daily-efficiency" inputmode="decimal" maxlength="8" placeholder="Ex.: 10" required></label>
+              <label for="daily-date">Data<input type="date" id="daily-date" required></label>
+              <label for="daily-distance">Quilômetros rodados <span class="label-unit">km</span><input id="daily-distance" inputmode="decimal" maxlength="9" placeholder="Ex.: 110" required></label>
+            </div>
+          </fieldset>
+          <div class="daily-fuel-result" aria-live="polite">
+            <span>Custo estimado do percurso</span>
+            <strong id="daily-cost">—</strong>
+            <p id="daily-rate">Preço por litro ÷ consumo = custo por km.</p>
+            <p id="daily-formula">Custo por km × quilômetros rodados = gasto do dia.</p>
+          </div>
+        </div>
+        <p class="field-note">O app lembra o preço e o consumo de cada combustível neste navegador. Mudanças não alteram os registros anteriores.</p>
+        <p id="daily-error" class="form-error" role="alert" hidden></p>
+        <div class="fuel-log-actions"><button class="button-primary" id="daily-save" type="submit">Salvar percurso</button><button class="button-outline" id="daily-cancel" type="button" hidden>Cancelar edição</button></div>
+        <p id="daily-status" class="maintenance-status" role="status" hidden></p>
+      </form>
+      <div class="daily-fuel-history">
+        <h3>Histórico de quilômetros rodados</h3>
+        <div class="fuel-log-summary">
+          <label for="daily-month">Ver mês<select id="daily-month"></select></label>
+          <dl aria-live="polite"><div><dt>Quilômetros no mês</dt><dd id="daily-month-km">0 km</dd></div><div><dt>Gasto estimado no mês</dt><dd id="daily-month-cost">R$ 0,00</dd></div></dl>
+        </div>
+        <div id="daily-history" class="maintenance-list"></div>
+        <p class="maintenance-privacy">Este total é estimado pelo uso do carro. Veja o valor realmente pago em <a href="#abastecimentos">Abastecimentos</a>.</p>
       </div>
     </section>
 

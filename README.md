@@ -124,3 +124,9 @@ URL prevista: `https://drlucaspcd.github.io/CombustivelInteligente/`.
 ## Estrutura
 
 `index.html` e `styles.css`: interface. `src/app.js`: calculadora e preferências locais. `src/calculator.js`: cálculo e validação. `src/vehicles.js`: catálogo com origem rastreável. `src/maintenance.js` e `src/maintenance-model.js`: histórico, armazenamento, validação e backups. `scripts/`: servidor, build e importação. `tests/`: cálculos, integridade da base, revisões e verificação no navegador.
+
+### Gasto por quilometragem diária
+
+Em **Calcular meu gasto do dia**, escolha gasolina comum, gasolina aditivada ou álcool (etanol). Cada combustível guarda o próprio preço por litro e rendimento em km/L neste navegador. Informe a data e a distância, veja quanto custou por km e salve o percurso para somar os gastos estimados do mês. O histórico mantém o preço e o rendimento usados no lançamento, independentemente dos preços novos, e permite editar ou excluir percursos.
+
+Exemplo: R$ 6,97/L ÷ 10 km/L = R$ 0,697/km. Rodando 110 km, o gasto estimado é R$ 76,67. O app só arredonda para centavos ao calcular o custo do percurso; o total do mês soma os percursos registrados, sem misturá-los com os valores pagos no posto.

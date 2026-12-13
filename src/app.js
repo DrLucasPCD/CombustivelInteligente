@@ -3,6 +3,7 @@ import { calculateTrip, compareFuels, parseDecimal, fuelNames } from './calculat
 import './maintenance.js';
 import './polo-viewer.js';
 import './fuel-log.js';
+import './daily-fuel.js';
 
 const $ = id => document.getElementById(id);
 const money = value => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
