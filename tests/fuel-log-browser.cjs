@@ -19,7 +19,7 @@ const { chromium } = require(process.env.BROWSER_TEST_PLAYWRIGHT_MODULE || 'play
     await page.locator('#trip-form button[type=submit]').click();
     assert.match(await loc('cost-per-km').innerText(), /0,697/);
     assert.match(await loc('total-cost').innerText(), /76,67/);
-    await page.locator('a[href="#abastecimentos"]').click();
+    await page.getByRole('link', { name: 'Registrar abastecimento', exact: true }).click();
     const add = async (date, amount) => {
       await loc('fuel-log-date').fill(date);
       await loc('fuel-log-amount').fill(amount);
