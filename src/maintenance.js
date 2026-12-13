@@ -97,7 +97,7 @@ function render() {
   } else if (next.status === 'unset') {
     panel.append(node('strong', 'Sem previsão cadastrada'), node('p', 'Informe a próxima data ou quilometragem ao registrar uma revisão.'));
   } else {
-    const title = { due: 'A revisão atingiu o prazo informado', soon: 'A próxima revisão está chegando', scheduled: 'Sua próxima revisão está programada' }[next.status];
+    const title = { due: 'A revisão atingiu o prazo informado', soon: 'A próxima revisão está chegando', scheduled: 'Previsão da próxima revisão' }[next.status];
     const deadlines = [];
     if (next.record.nextDate) deadlines.push(`Até ${dateLabel(next.record.nextDate)}`);
     if (next.record.nextKm !== null) deadlines.push(`Ao atingir ${km(next.record.nextKm)} km`);
@@ -150,7 +150,7 @@ function openService(record, itemId) {
   serviceCarId = car.id;
   $('maintenance-form').reset(); showFormError('service-error', '');
   setServiceItems(record?.serviceItems || (itemId ? [itemId] : []));
-  $('maintenance-dialog-title').textContent = record ? 'Editar revisão' : 'Registrar revisão';
+  $('maintenance-dialog-title').textContent = record ? 'Editar serviço realizado' : 'Registrar serviço realizado';
   $('maintenance-dialog-car').textContent = car.name;
   $('service-date').max = localDate();
   $('service-date').value = record?.date || localDate();

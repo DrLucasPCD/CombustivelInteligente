@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'combustivel-inteligente-';
-const CACHE = `${CACHE_PREFIX}v6`;
+const CACHE = `${CACHE_PREFIX}v7`;
 const MODEL_CACHE = `${CACHE_PREFIX}3d-v1`;
 const MODEL_ASSETS = ['./assets/models/polo-gti-2023.glb', './assets/vendor/model-viewer-4.4.0.min.js'];
 const ASSETS = ['./', './index.html', './styles.css', './src/app.js', './src/calculator.js', './src/fuel-log.js', './src/fuel-log-model.js', './src/daily-fuel.js', './src/daily-fuel-model.js',

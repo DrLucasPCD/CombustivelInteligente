@@ -120,3 +120,15 @@
 .daily-fuel-history .danger-text{color:#8e3c27}
 @media(max-width:700px){.daily-fuel{margin:0 0 23px}.daily-fuel-layout{grid-template-columns:1fr}}
 @media(max-width:500px){.daily-fuel-types{grid-template-columns:1fr;gap:6px}.daily-fuel-types label{min-height:44px;padding:8px 10px}.daily-fuel-types label span{display:flex;flex-wrap:wrap;column-gap:8px;align-items:center}.daily-fuel-types small{margin:0}.daily-fuel-layout .form-grid{gap:10px}.daily-fuel-layout .label-unit{float:none}}
+
+/* Maintenance: service history and next deadline are different facts. */
+.plan-section>.field-note{color:#536558;font-size:13px}
+.plan-facts{display:grid;gap:7px;margin:12px 0 0}
+.plan-facts>div{padding:10px 12px;border-radius:8px;background:#f2f5ef}
+.plan-facts>.plan-fact-next{background:#eaf2df;border:1px solid #dae6ce}
+.plan-facts dt{font-size:12px;font-weight:750;color:#3d5546}
+.plan-facts dd{margin:4px 0 0;font-size:14px;color:var(--ink);line-height:1.45;overflow-wrap:anywhere}
+.plan-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:12px}
+.plan-actions button{min-height:44px;text-align:left;font-size:12px}
+.plan-actions .button-text{padding:5px 3px;color:#3c5849;margin-top:0}
+.service-record:focus-within{outline:2px solid #739b41;outline-offset:2px}

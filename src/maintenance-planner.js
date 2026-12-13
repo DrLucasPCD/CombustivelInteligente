@@ -95,22 +95,50 @@ export function createPlanner({ getGarage, commit, message, openService, isUnava
       const { item, interval, last, status, nextKm, nextDate } = planned;
       const card = element('article', undefined, `service-plan-item ${status}`); card.dataset.planId = item.id;
       const heading = element('div', undefined, 'service-plan-heading');
-      heading.append(element('h4', item.name), element('span', { due: 'Prazo atingido', soon: 'Em breve', scheduled: 'Programado', unknown: 'Registrar última execução', condition: 'Por desgaste' }[status], 'plan-status'));
+      const labels = { due: 'Prazo atingido', soon: 'Em breve', scheduled: 'Dentro do prazo', unknown: 'Sem registro', condition: 'Por desgaste' };
+      heading.append(element('h4', item.name), element('span', labels[status], 'plan-status'));
       card.append(heading, element('p', intervalLabel(interval), 'plan-interval'));
-      if (last) card.append(element('p', `Última execução: ${dateLabel(last.date)} · ${km(last.odometer)} km`, 'service-meta'));
-      else card.append(element('p', 'Sem última execução associada. Registre o serviço ou marque o item ao editar uma revisão antiga.', 'service-meta'));
-      if (nextKm !== null || nextDate) card.append(element('p', `Próxima: ${[nextKm !== null ? `${km(nextKm)} km` : '', nextDate ? dateLabel(nextDate) : ''].filter(Boolean).join(' ou ')}`, 'plan-deadline'));
+
+      const facts = element('dl', undefined, 'plan-facts');
+      function fact(label, detail, style) {
+        const row = element('div', undefined, style);
+        row.append(element('dt', label), element('dd', detail));
+        facts.append(row);
+      }
+      fact('Último serviço feito', last ? `${dateLabel(last.date)} · ${km(last.odometer)} km` : 'Nenhum registro deste item', 'plan-fact-last');
+      if (nextKm !== null || nextDate) {
+        const deadline = [nextDate ? `Até ${dateLabel(nextDate)}` : '', nextKm !== null ? `Ao chegar a ${km(nextKm)} km` : ''].filter(Boolean);
+        fact('Próximo prazo', deadline.join(' ou '), 'plan-fact-next');
+      } else {
+        const detail = status === 'condition' ? 'Depende da inspeção ou do desgaste.' : 'Sem cálculo: falta uma data e um km de referência.';
+        fact('Próximo prazo', detail, 'plan-fact-next');
+      }
+      card.append(facts);
       if (status === 'due' || status === 'soon' || status === 'scheduled') {
         const remaining = [];
         if (planned.remainingKm !== null) remaining.push(planned.remainingKm <= 0 ? 'Quilometragem atingida' : `Faltam ${km(planned.remainingKm)} km`);
-        if (planned.days !== null) remaining.push(planned.days <= 0 ? 'Data atingida' : `Faltam ${planned.days} dias`);
+        if (planned.days !== null) remaining.push(planned.days <= 0 ? 'Data atingida' : `Faltam ${planned.days} ${planned.days === 1 ? 'dia' : 'dias'}`);
         card.append(element('p', remaining.join(' · '), 'service-meta'));
       }
       if (item.note) card.append(element('p', item.note, 'field-note'));
-      const button = element('button', item.wear ? 'Registrar troca' : 'Registrar execução', 'button-text');
-      button.setAttribute('aria-label', `${item.wear ? 'Registrar troca' : 'Registrar execução'}: ${item.name}`);
+      const actions = element('div', undefined, 'plan-actions');
+      const button = element('button', 'Já fiz este serviço', 'button-outline');
+      button.setAttribute('aria-label', `Já fiz este serviço: ${item.name}`);
       button.type = 'button'; button.disabled = isUnavailable(); button.addEventListener('click', () => openService(undefined, item.id));
-      card.append(button); list.append(card);
+      actions.append(button);
+      if (last) {
+        const see = element('button', 'Corrigir ou excluir registro', 'button-text');
+        see.type = 'button'; see.disabled = isUnavailable();
+        see.setAttribute('aria-label', `Corrigir ou excluir registro: ${item.name}`);
+        see.addEventListener('click', () => {
+          const row = [...$('maintenance-list').children].find(node => node.dataset.recordId === last.id);
+          if (!row) return;
+          row.querySelector('[data-action="edit"]')?.focus({ preventScroll: true });
+          row.scrollIntoView({ block: 'center' });
+        });
+        actions.append(see);
+      }
+      card.append(actions); list.append(card);
     }
   } };
 }
